@@ -1,0 +1,54 @@
+import {
+  getPackageJson,
+  resolvePkgPath,
+  getBaseRollupPlugins
+} from './utils.js';
+import generatePackageJson from 'rollup-plugin-generate-package-json';
+
+const { name, module } = getPackageJson('react');
+const pkgPath = resolvePkgPath(name);
+const pkgDisPath = resolvePkgPath(name, true);
+
+export default [
+  // React
+  {
+    input: `${pkgPath}/${module}`,
+    output: {
+      file: `${pkgDisPath}/index.js`,
+      name: 'index.js',
+      format: 'umd'
+    },
+    plugins: [
+      ...getBaseRollupPlugins(),
+      generatePackageJson({
+        inputFolder: pkgPath,
+        outputFolder: pkgDisPath,
+        baseContents: ({ name, description, version }) => ({
+          name,
+          description,
+          version,
+          main: 'index.js'
+        })
+      })
+    ]
+  },
+  // jsx-runtime
+  {
+    input: `${pkgPath}/src/jsx.ts`,
+    output: [
+      // jsx-runtime
+      {
+        file: `${pkgDisPath}/jsx-runtime.js`,
+        name: 'jsx-runtime.js',
+        format: 'umd'
+      },
+      // jsx-dev-runtime
+      {
+        file: `${pkgDisPath}/jsx-dev-runtime.js`,
+        name: 'jsx-dev-runtime.js',
+        format: 'umd'
+      }
+    ],
+    plugins: getBaseRollupPlugins()
+  }
+];
