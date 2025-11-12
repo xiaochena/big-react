@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build:dev": "rimraf dist && rollup --bundleConfigAsCjs --config scripts/rollup/dev.config.js",
+    "demo": "vite serve demos/test-fc --config scripts/vite/vite.config.js --force",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:packages": "prettier --write packages/**/*.{ts,tsx,js,jsx,json}"

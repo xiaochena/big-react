@@ -7,16 +7,28 @@ import { HostRoot } from './workTags';
 
 let workInProgress: FiberNode | null = null;
 
+// 初始化 `workInProgress`
 function prepareFreshStack(root: FiberRootNode) {
   workInProgress = createWorkInProgress(root.current, {});
 }
 
+/**
+ * 调度Fiber节点的更新
+ * 从触发更新的Fiber节点开始，向上找到根节点并启动渲染流程
+ * 这是React更新的入口函数，连接了更新触发和渲染执行
+ */
 export function scheduleUpdateOnFiber(fiber: FiberNode) {
-  const root = markUpdateFromFiberToRoot(fiber);
+  const root = markUpdateLaneFromFiberToRoot(fiber);
   renderRoot(root);
 }
 
-function markUpdateFromFiberToRoot(fiber: FiberNode) {
+/**
+ * 从当前Fiber节点向上遍历到根节点
+ * 通过return指针逐级向上查找，直到找到HostRoot类型的根Fiber
+ * 返回FiberRootNode，用于后续的根级渲染操作
+ * 确保更新总是从应用的根部开始处理
+ */
+function markUpdateLaneFromFiberToRoot(fiber: FiberNode) {
   let node = fiber;
   let parent = node.return;
   while (parent !== null) {

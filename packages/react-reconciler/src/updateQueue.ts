@@ -24,6 +24,7 @@ export const createUpdateQueue = <State>() => {
   } as UpdateQueue<State>;
 };
 
+// 将更新对象（update）添加到指定Fiber节点的更新队列中
 export const enqueueUpdate = <State>(
   updateQueue: UpdateQueue<State>,
   update: Update<State>

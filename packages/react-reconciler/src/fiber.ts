@@ -57,15 +57,18 @@ export class FiberNode {
 }
 
 export class FiberRootNode {
+  /** 宿主环境容器 (如 DOM 的 div#root) */
   container: Container;
+  /** 当前Fiber树的根节点 */
   current: FiberNode;
+  /** 已完成工作的Fiber树，准备提交到DOM */
   finishedWork: FiberNode | null;
 
   constructor(container: any, hostRootFiber: FiberNode) {
-    this.container = container;
-    this.current = hostRootFiber;
-    hostRootFiber.stateNode = this;
-    this.finishedWork = null;
+    this.container = container; // 存储真实的DOM容器
+    this.current = hostRootFiber; // 存储根Fiber节点
+    hostRootFiber.stateNode = this; // 双向引用
+    this.finishedWork = null; // 完成的工作树
   }
 }
 
