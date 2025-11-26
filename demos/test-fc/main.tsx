@@ -1,12 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ReactDOM from 'react-dom/client';
 
 function App() {
-  return (
-    <div>
-      <Child />
-    </div>
-  );
+  const [num, setNum] = useState(0);
+  return <h1>{num}</h1>;
 }
 
 function Child() {
@@ -21,4 +18,4 @@ const element = (
 
 const root = ReactDOM.createRoot(document.getElementById('root')!);
 
-root.render(App);
+root.render(<App />);
