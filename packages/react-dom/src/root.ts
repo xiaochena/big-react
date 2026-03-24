@@ -15,7 +15,7 @@ export const createRoot = (container: Container) => {
   return {
     render: (element: ReactElementType) => {
       // 更新函数，每次渲染时创建更新任务并启动React的协调过程
-      updateContainer(element, root);
+      return updateContainer(element, root);
     }
   };
 };
