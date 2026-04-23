@@ -6,6 +6,7 @@ import {
 } from 'react-reconciler/src/fiberReconciler';
 import { Container } from './hostConfig';
 import { ReactElementType } from 'shared/ReactTypes';
+import { initEvent } from './SyntheticEvent';
 
 export const createRoot = (container: Container) => {
   // root：FiberRootNode实例是整个React应用的根管理对象，
@@ -14,6 +15,7 @@ export const createRoot = (container: Container) => {
 
   return {
     render: (element: ReactElementType) => {
+      initEvent(container, 'click');
       // 更新函数，每次渲染时创建更新任务并启动React的协调过程
       return updateContainer(element, root);
     }

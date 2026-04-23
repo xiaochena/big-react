@@ -3,8 +3,8 @@ import ReactDOM from 'react-dom/client';
 
 function App() {
   const [num, setNum] = useState(0);
-  window.setNum = setNum;
-  return <h1>{num}</h1>;
+
+  return <h1 onClick={() => setNum(num + 1)}>{num}</h1>;
 }
 
 function Child() {
